@@ -541,7 +541,24 @@ jobs:
           REMOTE_SCRIPT
 
       - name: Verify public site health
-        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors --max-time 10 https://aira.madacoda.dev/api/health
+        run: |
+          set -euo pipefail
+          URL=https://aira.madacoda.dev/api/health
+          for _ in $(seq 1 10); do
+            CODE=$(curl -sS --max-time 10 -D headers.txt -o /dev/null -w '%{http_code}' "$URL" || true)
+            if [ "$CODE" = 200 ]; then
+              echo "Public health check passed"
+              exit 0
+            fi
+            sleep 3
+          done
+          # Cloudflare can block runner IPs. No Caddy "via" header means the 403 never reached our server.
+          if [ "$CODE" = 403 ] && grep -qi '^server: cloudflare' headers.txt && ! grep -qi '^via:.*caddy' headers.txt; then
+            echo "::warning::Cloudflare blocked the runner (HTTP 403). The new version already passed its health check on the server."
+            exit 0
+          fi
+          echo "::error::Public health check failed (HTTP ${CODE:-none})"
+          exit 1
 
       - name: Cleanup SSH credentials
         if: always()
