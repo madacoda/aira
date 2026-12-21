@@ -1,0 +1,32 @@
+.venv/
+target/
+.tmp/
+.qdrant_bin/
+.qdrant_data/
+.qdrant-initialized
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.pdb
+*.so
+.pytest_cache/
+dist/
+*.egg-info/
+apps/receipt-platform/node_modules/
+apps/receipt-platform/.next/
+*.tsbuildinfo
+apps/receipt-platform/.env
+apps/receipt-platform/data/
+# GitHub rejects files over 100 MiB
+strategies/files/sheets/customers-2000000.zip
+strategies/files/sheets/customers-2000000.csv
+
+# Third-party and local receipt photos (~125 MB; mixed research licenses and potential PII).
+# Keep SOURCES.md tracked so reviewers can fetch open benchmarks or run `bun run db:seed`.
+strategies/files/receipts/*
+!strategies/files/receipts/SOURCES.md
+
+# Demo video lives on YouTube; production files stay local
+strategies/videos/
+strategies/video-studio/

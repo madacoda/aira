@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-12-21T12:23:03.060Z",
+  "classifier_version": 3,
+  "dev": {
+    "metrics": {
+      "n_food": 80,
+      "n_not_food": 72,
+      "non_food_kept_out": 1,
+      "non_food_rejected_rate": 0.9444,
+      "food_false_reject": 0,
+      "non_food_counted": 0,
+      "food_review_rate": 0,
+      "food_unsure_count": 2,
+      "food_unsure_rate": 0.025,
+      "confusion_matrix": {
+        "food": {
+          "counted": 80,
+          "review": 0,
+          "rejected": 0
+        },
+        "not_food": {
+          "counted": 0,
+          "review": 4,
+          "rejected": 68
+        }
+      },
+      "by_doc_type": {
+        "food_receipt": {
+          "n": 75,
+          "counted": 75,
+          "review": 0,
+          "rejected": 0,
+          "kept_out_rate": 0
+        },
+        "grocery_mixed": {
+          "n": 5,
+          "counted": 5,
+          "review": 0,
+          "rejected": 0,
+          "kept_out_rate": 0
+        },
+        "automotive": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "pharmacy": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "transport": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "fuel": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "retail_fashion": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "electronics": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "telco_credit": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "utility": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "household": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "stationery": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "hardware": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "healthcare": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "entertainment": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "logistics": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "personal_care": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "parking_toll": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        },
+        "hotel": {
+          "n": 4,
+          "counted": 0,
+          "review": 4,
+          "rejected": 0,
+          "kept_out_rate": 1
+        },
+        "transfer_proof": {
+          "n": 4,
+          "counted": 0,
+          "review": 0,
+          "rejected": 4,
+          "kept_out_rate": 1
+        }
+      }
+    },
+    "misses": [],
+    "unreadableNonFood": [
+      "nf-tp-01 (transfer_proof)",
+      "nf-tp-03 (transfer_proof)",
+      "nf-tp-05 (transfer_proof)",
+      "nf-tp-07 (transfer_proof)"
+    ]
+  },
+  "test_holdout": {
+    "metrics": {
+      "n_food": 80,
+      "n_not_food": 54,
+      "non_food_kept_out": 1,
+      "non_food_rejected_rate": 0.9259,
+      "food_false_reject": 0,
+      "non_food_counted": 0,
+      "food_review_rate": 0,
+      "food_unsure_count": 2,
+      "food_unsure_rate": 0.025,
+      "confusion_matrix": {
+        "food": {
+          "counted": 80,
+          "review": 0,
+          "rejected": 0
+        },
+        "not_food": {
+          "counted": 0,
+          "review": 4,
+          "rejected": 50
+        }
+      },
+      "by_doc_type": {
+        "food_receipt": {
+          "n": 75,
+          "counted": 75,
+          "review": 0,
+          "rejected": 0,
+          "kept_out_rate": 0
+        },
+        "grocery_mixed": {
+          "n": 5,
+          "counted": 5,
+          "review": 0,
+          "rejected": 0,
+          "kept_out_rate": 0
+        },
+        "automotive": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "pharmacy": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "transport": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "fuel": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "retail_fashion": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "electronics": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "telco_credit": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "utility": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "household": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "stationery": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "hardware": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "healthcare": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "entertainment": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "logistics": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "personal_care": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "parking_toll": {
+          "n": 3,
+          "counted": 0,
+          "review": 0,
+          "rejected": 3,
+          "kept_out_rate": 1
+        },
+        "hotel": {
+          "n": 3,
+          "counted": 0,
+          "review": 2,
+          "rejected": 1,
+          "kept_out_rate": 1
+        },
+        "transfer_proof": {
+          "n": 3,
+          "counted": 0,
+          "review": 2,
+          "rejected": 1,
+          "kept_out_rate": 1
+        }
+      }
+    },
+    "misses": [],
+    "unreadableNonFood": [
+      "nf-ht-06 (hotel)",
+      "nf-tp-06 (transfer_proof)"
+    ]
+  },
+  "manifest": {
+    "available": true,
+    "metrics": {
+      "n_food": 315,
+      "n_not_food": 2,
+      "non_food_kept_out": 1,
+      "non_food_rejected_rate": 1,
+      "food_false_reject": 0,
+      "non_food_counted": 0,
+      "food_review_rate": 0,
+      "food_unsure_count": 3,
+      "food_unsure_rate": 0.0095,
+      "confusion_matrix": {
+        "food": {
+          "counted": 315,
+          "review": 0,
+          "rejected": 0
+        },
+        "not_food": {
+          "counted": 0,
+          "review": 0,
+          "rejected": 2
+        }
+      },
+      "by_doc_type": {
+        "food_receipt": {
+          "n": 315,
+          "counted": 315,
+          "review": 0,
+          "rejected": 0,
+          "kept_out_rate": 0
+        },
+        "stationery": {
+          "n": 2,
+          "counted": 0,
+          "review": 0,
+          "rejected": 2,
+          "kept_out_rate": 1
+        }
+      }
+    },
+    "unsureFiles": [
+      "en-srd-080-rosebud-on-rush.jpg",
+      "en-srd-180-el-gran-mar-de-plata.jpg",
+      "id-cord-gt-34-dept04.jpg"
+    ],
+    "stationeryResults": [
+      {
+        "filename": "sea-sroie-37-western-eastern-stationery-sdn-bhd.jpg",
+        "tier": "not_food",
+        "docType": "stationery"
+      },
+      {
+        "filename": "sea-sroie-38-western-eastern-st-tionery-sdn-bhd.jpg",
+        "tier": "not_food",
+        "docType": "stationery"
+      }
+    ]
+  },
+  "gate_passed": true
+}

@@ -1,0 +1,151 @@
+{
+  "source_zip": "customers-2000000.zip",
+  "zip_bytes": 109965875,
+  "uncompressed_csv_bytes": 349416788,
+  "temp_csv_kept": false,
+  "tier_a_rust": {
+    "elapsed_ms": 27376.15,
+    "throughput_rows_per_sec": 73056.0,
+    "rows": 2000000,
+    "total_nulls": 0,
+    "embedded_comma_fields": 665839,
+    "max_row_bytes": 239,
+    "min_date": "2020-01-01",
+    "max_date": "2022-05-30",
+    "by_year": {
+      "2021": 830392,
+      "2020": 831045,
+      "2022": 338563
+    },
+    "by_scheme": {
+      "https": 999582,
+      "http": 1000418
+    },
+    "by_tld": {
+      "org": 199573,
+      "net": 199925,
+      "com": 1199998,
+      "biz": 199505,
+      "info": 200999
+    },
+    "phone1_ext": 1199354,
+    "phone2_ext": 1199031,
+    "email_matches_website": 343,
+    "top_email_domains_sketch": [
+      [
+        "cisneros.com",
+        3908
+      ],
+      [
+        "heath.com",
+        3908
+      ],
+      [
+        "perry.com",
+        3908
+      ],
+      [
+        "pope.com",
+        3908
+      ],
+      [
+        "rosales.com",
+        3908
+      ],
+      [
+        "wiggins.org",
+        3908
+      ],
+      [
+        "aguilar-atkins.com",
+        3907
+      ],
+      [
+        "allison.com",
+        3907
+      ],
+      [
+        "andersen.com",
+        3907
+      ],
+      [
+        "andrews.org",
+        3907
+      ]
+    ],
+    "memory": {
+      "label": "tier_a_rust_zip_bzip2_o1",
+      "elapsed_s": 27.3805,
+      "start_rss_mb": 24.44,
+      "end_rss_mb": 24.69,
+      "peak_rss_mb": 28.07,
+      "delta_rss_mb": 3.62,
+      "steady_state_drift_mb": -3.38,
+      "peak_wset_mb": 28.07,
+      "sample_count": 546
+    }
+  },
+  "tier_b_duckdb": {
+    "extract_ms": 14573.96,
+    "duckdb_elapsed_ms": 3835.72,
+    "memory_limit": "192MB",
+    "exact_rows": 2000000,
+    "exact_unique_customer_ids": 2000000,
+    "exact_duplicate_customer_ids": 0,
+    "exact_unique_emails": 1998750,
+    "exact_duplicate_email_groups": 1249,
+    "exact_countries": 243,
+    "exact_congo": 16208,
+    "exact_korea": 16240,
+    "memory_extract": {
+      "label": "tier_b_rust_extract_64kb",
+      "elapsed_s": 14.5739,
+      "start_rss_mb": 24.69,
+      "end_rss_mb": 27.82,
+      "peak_rss_mb": 27.82,
+      "delta_rss_mb": 3.12,
+      "steady_state_drift_mb": 0.0,
+      "peak_wset_mb": 27.82,
+      "sample_count": 291
+    },
+    "memory_duckdb": {
+      "label": "tier_b_duckdb_192mb_spill",
+      "elapsed_s": 3.9988,
+      "start_rss_mb": 27.82,
+      "end_rss_mb": 75.84,
+      "peak_rss_mb": 254.16,
+      "delta_rss_mb": 226.34,
+      "steady_state_drift_mb": -98.52,
+      "peak_wset_mb": 254.16,
+      "sample_count": 81
+    }
+  },
+  "exact_parity_verified": true,
+  "hll_accuracy_audit": {
+    "customer_id": {
+      "exact": 2000000,
+      "hll_estimate": 1995246,
+      "rel_error_pct": 0.238
+    },
+    "email": {
+      "exact": 1998750,
+      "hll_estimate": 2005487,
+      "rel_error_pct": 0.337
+    },
+    "city": {
+      "exact": 119928,
+      "hll_estimate": 120394,
+      "rel_error_pct": 0.389
+    },
+    "company": {
+      "exact": 1158713,
+      "hll_estimate": 1157161,
+      "rel_error_pct": 0.134
+    },
+    "email_domain": {
+      "exact": 592802,
+      "hll_estimate": 591773,
+      "rel_error_pct": 0.174
+    }
+  }
+}

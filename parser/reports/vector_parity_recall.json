@@ -1,0 +1,161 @@
+{
+  "qdrant_deployment_mode": "already_running",
+  "qdrant_version": "1.20.4",
+  "collection_100k": "customers_100k",
+  "collection_config": {
+    "params": {
+      "vectors": {
+        "size": 256,
+        "distance": "Cosine",
+        "on_disk": true
+      },
+      "shard_number": 1,
+      "replication_factor": 1,
+      "write_consistency_factor": 1,
+      "on_disk_payload": true
+    },
+    "hnsw_config": {
+      "m": 16,
+      "ef_construct": 100,
+      "full_scan_threshold": 10000,
+      "max_indexing_threads": 0,
+      "on_disk": false
+    },
+    "optimizer_config": {
+      "deleted_threshold": 0.2,
+      "vacuum_min_vector_number": 1000,
+      "default_segment_number": 2,
+      "max_segment_size": null,
+      "memmap_threshold": null,
+      "indexing_threshold": 10000,
+      "flush_interval_sec": 5,
+      "max_optimization_threads": null,
+      "prevent_unoptimized": null
+    },
+    "wal_config": {
+      "wal_capacity_mb": 32,
+      "wal_segments_ahead": 0,
+      "wal_retain_closed": 1
+    },
+    "quantization_config": {
+      "scalar": {
+        "type": "int8",
+        "quantile": 0.99,
+        "always_ram": true
+      }
+    }
+  },
+  "ingest_100k": {
+    "collection": "customers_100k",
+    "points_ingested": 100000,
+    "indexed_vectors_count": 100000,
+    "segments_count": 2,
+    "dim": 256,
+    "embedder": "model2vec:minishlab/potion-base-8M",
+    "total_s": 12.13,
+    "embed_s": 0.94,
+    "upsert_s": 4.35,
+    "optimize_hnsw_s": 6.05,
+    "rows_per_sec_end_to_end": 8241.6,
+    "memory": {
+      "label": "goal4_ingest_100k",
+      "elapsed_s": 12.1335,
+      "start_rss_mb": 154.71,
+      "end_rss_mb": 280.11,
+      "peak_rss_mb": 297.05,
+      "delta_rss_mb": 142.34,
+      "steady_state_drift_mb": 48.73,
+      "peak_wset_mb": 308.81,
+      "sample_count": 108
+    }
+  },
+  "parity_and_recall": {
+    "num_queries": 50,
+    "max_abs_rust_minus_python": 0.0,
+    "max_abs_custom_minus_qdrant": 1.2493233692012495e-07,
+    "parity_pass_1e6": true,
+    "recall_at_10": 0.948,
+    "recall_at_50": 0.8848,
+    "qdrant_query_p50_ms": 8.61,
+    "qdrant_query_p95_ms": 13.13
+  },
+  "cosine_speed_benchmark": {
+    "dim": 256,
+    "pure_python_sample_rows": 5000,
+    "pure_python_sample_ms": 183.94,
+    "pure_python_ns_per_pair": 36788.0,
+    "pure_python_projected_100k_s": 3.68,
+    "rust_seq_100k_ms": 36.55,
+    "rust_seq_ns_per_pair": 365.5,
+    "rust_par_100k_ms": 3.03,
+    "rust_par_ns_per_pair": 30.3,
+    "speedup_rust_seq_vs_python": 100.7,
+    "speedup_rust_par_vs_python": 1212.4
+  },
+  "filtered_search_demo": [
+    {
+      "id": 89673,
+      "country": "Japan",
+      "year": 2021,
+      "company": "Garza Ltd",
+      "qdrant_score": 0.6942409,
+      "rust_cosine": 0.6942409,
+      "python_cosine": 0.6942409
+    },
+    {
+      "id": 36507,
+      "country": "Japan",
+      "year": 2021,
+      "company": "Mcintyre, Cohen and Fletcher",
+      "qdrant_score": 0.6837318,
+      "rust_cosine": 0.6837318,
+      "python_cosine": 0.6837318
+    },
+    {
+      "id": 50298,
+      "country": "Japan",
+      "year": 2021,
+      "company": "Martinez Group",
+      "qdrant_score": 0.6808986,
+      "rust_cosine": 0.6808986,
+      "python_cosine": 0.6808986
+    },
+    {
+      "id": 13458,
+      "country": "Japan",
+      "year": 2021,
+      "company": "Williams LLC",
+      "qdrant_score": 0.6745458,
+      "rust_cosine": 0.6745457,
+      "python_cosine": 0.6745457
+    },
+    {
+      "id": 21573,
+      "country": "Japan",
+      "year": 2021,
+      "company": "Kline-Hubbard",
+      "qdrant_score": 0.6703514,
+      "rust_cosine": 0.6703514,
+      "python_cosine": 0.6703514
+    }
+  ],
+  "stream_2m_zip_probe": {
+    "collection": "customers_2m_stream",
+    "streamed_directly_from_bzip2_zip": true,
+    "rows_ingested": 10000,
+    "elapsed_s": 0.59,
+    "rows_per_sec": 17092.1,
+    "projected_full_2m_minutes": 1.95,
+    "memory": {
+      "label": "goal4_stream_2m_probe",
+      "elapsed_s": 0.585,
+      "start_rss_mb": 271.09,
+      "end_rss_mb": 279.22,
+      "peak_rss_mb": 300.09,
+      "delta_rss_mb": 29.0,
+      "steady_state_drift_mb": -19.55,
+      "peak_wset_mb": 308.81,
+      "sample_count": 7
+    }
+  }
+}

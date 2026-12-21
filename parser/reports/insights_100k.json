@@ -1,0 +1,409 @@
+{
+  "file": "customers-100000.csv",
+  "file_bytes": 17317579,
+  "engine": "duckdb 2.0.1",
+  "elapsed_ms": 550.85,
+  "memory": {
+    "label": "goal1_duckdb_100k",
+    "elapsed_s": 0.5507,
+    "start_rss_mb": 87.0,
+    "end_rss_mb": 106.86,
+    "peak_rss_mb": 169.11,
+    "delta_rss_mb": 82.12,
+    "steady_state_drift_mb": -35.43,
+    "peak_wset_mb": 172.5,
+    "sample_count": 19
+  },
+  "schema_columns": [
+    "Index",
+    "Customer Id",
+    "First Name",
+    "Last Name",
+    "Company",
+    "City",
+    "Country",
+    "Phone 1",
+    "Phone 2",
+    "Email",
+    "Subscription Date",
+    "Website"
+  ],
+  "rows": 100000,
+  "null_counts": {
+    "Index": 0,
+    "Customer Id": 0,
+    "First Name": 0,
+    "Last Name": 0,
+    "Company": 0,
+    "City": 0,
+    "Country": 0,
+    "Phone 1": 0,
+    "Phone 2": 0,
+    "Email": 0,
+    "Subscription Date": 0,
+    "Website": 0
+  },
+  "total_nulls": 0,
+  "embedded_comma_fields": 33083,
+  "index_integrity": {
+    "min_index": 1,
+    "max_index": 100000,
+    "distinct_indices": 100000,
+    "contiguous": true
+  },
+  "customer_id": {
+    "unique": 100000,
+    "duplicates": 0,
+    "min_len": 15,
+    "max_len": 15
+  },
+  "email": {
+    "unique": 99995,
+    "duplicate_groups": 5,
+    "birthday_paradox_2m_projected_pairs": 2000,
+    "examples": {
+      "imitchell@church.com": [
+        {
+          "index": 85113,
+          "customer_id": "5BcEBD82eBFf102",
+          "name": "Charles Freeman",
+          "country": "American Samoa"
+        },
+        {
+          "index": 93819,
+          "customer_id": "DDdA80d1beD99b6",
+          "name": "Joshua Gallegos",
+          "country": "El Salvador"
+        }
+      ],
+      "julia03@briggs.com": [
+        {
+          "index": 90752,
+          "customer_id": "8A2E9e5af981CBd",
+          "name": "Alvin Stephens",
+          "country": "Liechtenstein"
+        },
+        {
+          "index": 96682,
+          "customer_id": "64ff4a97cCF99Da",
+          "name": "Kathy Rojas",
+          "country": "Ghana"
+        }
+      ],
+      "kwalls@white.com": [
+        {
+          "index": 18197,
+          "customer_id": "EdAD6f6E81F68Fc",
+          "name": "Alison Archer",
+          "country": "Central African Republic"
+        },
+        {
+          "index": 95617,
+          "customer_id": "d44BCA84DEAf5EB",
+          "name": "Lindsey Carson",
+          "country": "Dominica"
+        }
+      ],
+      "ushields@saunders.com": [
+        {
+          "index": 31998,
+          "customer_id": "B29Fb3EF18604f8",
+          "name": "Jaclyn Torres",
+          "country": "Kyrgyz Republic"
+        },
+        {
+          "index": 73004,
+          "customer_id": "C2DB1665c793Df8",
+          "name": "Cristina Cox",
+          "country": "Montenegro"
+        }
+      ],
+      "vgeorge@mendoza.com": [
+        {
+          "index": 30557,
+          "customer_id": "b0E5A8E4E2beF72",
+          "name": "Tammy Ramirez",
+          "country": "Sweden"
+        },
+        {
+          "index": 71529,
+          "customer_id": "b6Bcf35CE3e63b6",
+          "name": "Kenneth Mcpherson",
+          "country": "Finland"
+        }
+      ]
+    }
+  },
+  "synthetic_forensics": {
+    "email_domain_matches_website_domain": 19,
+    "match_rate_pct": 0.019,
+    "name_in_email_local_part": {
+      "first_name": 181,
+      "last_name": 150,
+      "either": 331,
+      "either_rate_pct": 0.331
+    }
+  },
+  "company_grammar": {
+    "counts": {
+      "hyphenated": 33466,
+      "suffixed": 33451,
+      "three_name_comma": 33083
+    },
+    "suffixes": {
+      "Group": 5641,
+      "Ltd": 5616,
+      "LLC": 5580,
+      "and Sons": 5551,
+      "PLC": 5548,
+      "Inc": 5515
+    }
+  },
+  "cardinalities": {
+    "cities": 49154,
+    "companies": 71994,
+    "countries": 243,
+    "email_domains": 38322
+  },
+  "country_stats": {
+    "mean": 411.52,
+    "std": 42.6,
+    "top_5": [
+      {
+        "country": "Congo",
+        "count": 835
+      },
+      {
+        "country": "Korea",
+        "count": 820
+      },
+      {
+        "country": "Saudi Arabia",
+        "count": 463
+      },
+      {
+        "country": "Pitcairn Islands",
+        "count": 456
+      },
+      {
+        "country": "Saint Martin",
+        "count": 453
+      }
+    ],
+    "outliers_z_gt_3": [
+      {
+        "country": "Congo",
+        "count": 835,
+        "z_score": 9.94
+      },
+      {
+        "country": "Korea",
+        "count": 820,
+        "z_score": 9.59
+      }
+    ]
+  },
+  "temporal": {
+    "min_date": "2020-01-01",
+    "max_date": "2022-05-29",
+    "calendar_days_expected": 880,
+    "calendar_days_present": 880,
+    "missing_days": 0,
+    "months": 29,
+    "min_month": {
+      "month": "2021-02",
+      "count": 3106
+    },
+    "max_month": {
+      "month": "2020-12",
+      "count": 3616
+    },
+    "yearly_cohorts": [
+      {
+        "year": "2020",
+        "count": 41898,
+        "active_start": "2020-01-01",
+        "active_end": "2020-12-31",
+        "active_days": 366,
+        "rows_per_day": 114.48
+      },
+      {
+        "year": "2021",
+        "count": 41211,
+        "active_start": "2021-01-01",
+        "active_end": "2021-12-31",
+        "active_days": 365,
+        "rows_per_day": 112.91
+      },
+      {
+        "year": "2022",
+        "count": 16891,
+        "active_start": "2022-01-01",
+        "active_end": "2022-05-29",
+        "active_days": 149,
+        "rows_per_day": 113.36
+      }
+    ]
+  },
+  "website": {
+    "schemes": {
+      "https": 50184,
+      "http": 49816
+    },
+    "tlds": {
+      "com": 59962,
+      "net": 10063,
+      "info": 10050,
+      "biz": 10019,
+      "org": 9906
+    }
+  },
+  "phones": {
+    "phone1_with_ext": 59954,
+    "phone2_with_ext": 60090,
+    "phone1_ext_pct": 59.95,
+    "phone2_ext_pct": 60.09,
+    "phone1_shapes": {
+      "(XXX)...": 20202,
+      "XXX.XXX.XXXX": 20035,
+      "XXX-XXX-XXXX": 19999,
+      "+1-XXX-...": 15951,
+      "001-XXX-...": 15920,
+      "digits_or_other": 7893
+    }
+  },
+  "top_10": {
+    "email_domains": [
+      {
+        "value": "mckee.com",
+        "count": 59
+      },
+      {
+        "value": "pugh.com",
+        "count": 59
+      },
+      {
+        "value": "lawrence.com",
+        "count": 57
+      },
+      {
+        "value": "terrell.com",
+        "count": 57
+      },
+      {
+        "value": "delgado.com",
+        "count": 56
+      },
+      {
+        "value": "gaines.com",
+        "count": 56
+      },
+      {
+        "value": "romero.com",
+        "count": 56
+      },
+      {
+        "value": "fitzpatrick.com",
+        "count": 55
+      },
+      {
+        "value": "glass.com",
+        "count": 55
+      },
+      {
+        "value": "jacobson.com",
+        "count": 55
+      }
+    ],
+    "cities": [
+      {
+        "value": "Lake Frederick",
+        "count": 16
+      },
+      {
+        "value": "East Jeremy",
+        "count": 15
+      },
+      {
+        "value": "East Lee",
+        "count": 15
+      },
+      {
+        "value": "New Christopher",
+        "count": 15
+      },
+      {
+        "value": "West Alec",
+        "count": 15
+      },
+      {
+        "value": "Lake Alexander",
+        "count": 14
+      },
+      {
+        "value": "New Wayne",
+        "count": 14
+      },
+      {
+        "value": "West Bailey",
+        "count": 14
+      },
+      {
+        "value": "East Clifford",
+        "count": 13
+      },
+      {
+        "value": "Lake Kelly",
+        "count": 13
+      }
+    ],
+    "companies": [
+      {
+        "value": "Campbell Ltd",
+        "count": 17
+      },
+      {
+        "value": "Wilkerson Ltd",
+        "count": 17
+      },
+      {
+        "value": "Acosta Ltd",
+        "count": 16
+      },
+      {
+        "value": "Booker and Sons",
+        "count": 16
+      },
+      {
+        "value": "Gregory Group",
+        "count": 15
+      },
+      {
+        "value": "Mccarty and Sons",
+        "count": 15
+      },
+      {
+        "value": "Mckenzie PLC",
+        "count": 15
+      },
+      {
+        "value": "Ellison Inc",
+        "count": 14
+      },
+      {
+        "value": "Farmer Ltd",
+        "count": 14
+      },
+      {
+        "value": "Garza Group",
+        "count": 14
+      }
+    ]
+  },
+  "row_char_length_percentiles": {
+    "p50": 158.0,
+    "p95": 183.0,
+    "p99": 196.0,
+    "max": 234
+  }
+}

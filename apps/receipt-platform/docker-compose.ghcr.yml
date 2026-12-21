@@ -1,0 +1,33 @@
+# Runs the published GHCR images beside the dev stack: own project name, volumes and port.
+# GHCR_IMAGE=ghcr.io/<owner>/<repo>/receipt-platform (lowercase), GHCR_TAG=latest | sha-xxxxxxx | x.y.z
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d --no-build
+name: aira-receipt-ghcr
+
+services:
+  db:
+    container_name: !reset null
+    ports: !reset []
+
+  migrate:
+    build: !reset null
+    image: ${GHCR_IMAGE:?set GHCR_IMAGE to ghcr.io/<owner>/<repo>/receipt-platform}-migrator:${GHCR_TAG:-latest}
+    container_name: !reset null
+
+  ocr:
+    build: !reset null
+    image: ${GHCR_IMAGE}-ocr:${GHCR_TAG:-latest}
+    container_name: !reset null
+    ports: !reset []
+
+  app:
+    build: !reset null
+    image: ${GHCR_IMAGE}:${GHCR_TAG:-latest}
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:${GHCR_APP_PORT:-3100}:3000"
+    volumes: !override
+      - receipt_uploads:/data/uploads
+
+volumes:
+  receipt_uploads:

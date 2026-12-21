@@ -1,0 +1,42 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "aira"
+version = "0.1.0"
+description = "Gold-standard Python + Rust (PyO3/maturin) hybrid stack for CSV analytics, O(1) BZip2-ZIP streaming, splitting benchmarks, self-hosted Qdrant, and zero-library cosine similarity"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "duckdb>=1.2",
+    "psutil>=6.0",
+    "model2vec>=0.4",
+    # ponytail: qdrant-client used only for gRPC bulk upsert; replace with generated protobuf stubs if cutting deps further.
+    "qdrant-client>=1.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "maturin>=1.7,<2.0",
+]
+
+[project.scripts]
+aira = "aira.cli:main"
+
+[tool.maturin]
+python-source = "python"
+module-name = "aira._aira_core"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

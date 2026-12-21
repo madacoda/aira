@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="aira-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06755F"/>
+      <stop offset="52%" stop-color="#005A48"/>
+      <stop offset="100%" stop-color="#004638"/>
+    </linearGradient>
+    <linearGradient id="aira-scan-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CF0CA" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6CF0CA" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="aira-tile-clip">
+      <rect width="512" height="512" rx="116"/>
+    </clipPath>
+    <pattern id="aira-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#aira-tile-clip)">
+    <rect width="512" height="512" fill="url(#aira-bg)"/>
+    <rect width="512" height="512" fill="url(#aira-grid)"/>
+    <rect x="1" y="1" width="510" height="510" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" rx="115"/>
+  <g transform="scale(16)">
+    <path d="M 4 7 V 4 H 7 M 25 4 H 28 V 7 M 4 25 V 28 H 7 M 25 28 H 28 V 25" fill="none" stroke="#7EEBD0" stroke-opacity="0.48" stroke-width="1.05" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M 12.83 21.5 L 19.17 21.5 L 20.3 25 L 11.7 25 Z" fill="url(#aira-scan-wash)"/>
+    <path d="M 14 7 L 18 7 L 21.16 16.8 L 17.66 16.8 L 16 11.66 L 14.34 16.8 L 10.84 16.8 Z M 9.33 21.5 L 12.83 21.5 L 11.7 25 L 8.2 25 Z M 19.17 21.5 L 22.67 21.5 L 23.8 25 L 20.3 25 Z" fill="#F8FBFA"/>
+    <rect x="6.2" y="18" width="19.6" height="2.3" rx="1.15" fill="#6CF0CA"/>
+  </g>
+  </g>
+</svg>

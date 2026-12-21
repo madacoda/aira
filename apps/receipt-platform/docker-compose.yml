@@ -1,0 +1,152 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: aira-receipt-db
+    restart: unless-stopped
+    # Sized safely for constrained local Docker Desktop / WSL2 VMs
+    mem_limit: 512m
+    shm_size: 128m
+    command:
+      [
+        "postgres",
+        "-c", "shared_buffers=128MB",
+        "-c", "work_mem=8MB",
+        "-c", "maintenance_work_mem=64MB",
+        "-c", "max_connections=30",
+      ]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-receipt_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      # Default 5432 (override via PG_HOST_PORT if already in use)
+      - "127.0.0.1:${PG_HOST_PORT:-5432}:5432"
+    volumes:
+      # MANDATORY on Windows Docker Desktop/WSL2: named Linux ext4 volume, NEVER C:\ bind-mount
+      - receipt_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-receipt_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrator
+    container_name: aira-receipt-migrate
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-receipt_ai}
+
+  ocr:
+    build:
+      context: ./ocr-service
+      dockerfile: Dockerfile
+    image: aira-receipt-ocr:local
+    container_name: aira-receipt-ocr
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      OCR_PORT: "8001"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    ports:
+      - "127.0.0.1:${OCR_HOST_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8001/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+      additional_contexts:
+        parser: ../../parser
+    image: aira-receipt-platform:local
+    container_name: aira-receipt-app
+    restart: unless-stopped
+    mem_limit: 512m
+    extra_hosts:
+      # Lets app call native Windows Ollama (31.71 GB host RAM) via host.docker.internal:11434
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      ocr:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-receipt_ai}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      UPLOAD_DIR: /data/uploads
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Jakarta}
+      ENABLE_IN_PROCESS_WORKER: ${ENABLE_IN_PROCESS_WORKER:-true}
+      MAX_CONCURRENT_CV_JOBS: ${MAX_CONCURRENT_CV_JOBS:-2}
+      OMP_THREAD_LIMIT: "1"
+      MALLOC_ARENA_MAX: "2"
+      OCR_SERVICE_URL: http://ocr:8001
+      CV_PROVIDER: ${CV_PROVIDER:-auto}
+      CV_FALLBACK_PROVIDER: ${CV_FALLBACK_PROVIDER:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-auto}
+      EMBEDDING_DIMENSIONS: "768"
+      HYBRID_MAX_COSINE_DIST: ${HYBRID_MAX_COSINE_DIST:-0.48}
+      CHAT_PROVIDER: ${CHAT_PROVIDER:-auto}
+      # Works with native Ollama, compose --profile local-ai, or Docker Model Runner (http://model-runner.docker.internal/engines/llama.cpp/v1)
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      OLLAMA_VLM_MODEL: ${OLLAMA_VLM_MODEL:-qwen2.5vl:7b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+      FOOD_GATE_MODE: ${FOOD_GATE_MODE:-enforce}
+      REJECTION_SAMPLES: ${REJECTION_SAMPLES:-on}
+      MAX_PARSER_STORAGE_BYTES: ${MAX_PARSER_STORAGE_BYTES:-2147483648}
+      MAX_PARSER_FILE_BYTES: ${MAX_PARSER_FILE_BYTES:-209715200}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      # Bind-mount shared host ./data/uploads so Docker app and host `bun run dev` share one image store
+      # (Postgres stays on a named Linux ext4 volume above because NTFS bind-mounts break PG fsync/locks).
+      - ./data/uploads:/data/uploads
+
+  # Optional S3-compatible store: mapped to 9100/9101 to avoid common 9000/9001 conflicts
+  minio:
+    image: minio/minio:latest
+    container_name: aira-receipt-minio
+    profiles: ["s3"]
+    restart: unless-stopped
+    mem_limit: 256m
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "127.0.0.1:9100:9000"
+      - "127.0.0.1:9101:9001"
+    volumes:
+      - receipt_minio_data:/data
+
+  # Optional Docker Ollama: WARNING — a 7B VLM cannot fit in this host's 3.825 GiB WSL2 VM!
+  # Prefer native Windows Ollama (host.docker.internal:11434) unless .wslconfig memory >= 12GB.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: aira-receipt-ollama
+    profiles: ["local-ai"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - receipt_ollama_data:/root/.ollama
+
+volumes:
+  receipt_pgdata:
+  receipt_minio_data:
+  receipt_ollama_data:

@@ -1,0 +1,138 @@
+name: aira
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: aira-db
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+    shm_size: 128m
+    command:
+      [
+        "postgres",
+        "-c", "shared_buffers=128MB",
+        "-c", "work_mem=8MB",
+        "-c", "maintenance_work_mem=64MB",
+        "-c", "max_connections=30",
+      ]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-receipt_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-aira}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - aira_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aira} -d ${POSTGRES_DB:-receipt_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  migrate:
+    image: ${GHCR_IMAGE:-ghcr.io/madacoda/aira/receipt-platform}-migrator:${GHCR_TAG:-latest}
+    container_name: aira-migrate
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aira}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-receipt_ai}
+
+  ocr:
+    image: ${GHCR_IMAGE:-ghcr.io/madacoda/aira/receipt-platform}-ocr:${GHCR_TAG:-latest}
+    container_name: aira-ocr
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.5
+    pids_limit: 256
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      OCR_PORT: "8001"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8001/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  app:
+    image: ${GHCR_IMAGE:-ghcr.io/madacoda/aira/receipt-platform}:${GHCR_TAG:-latest}
+    container_name: aira-app
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      ocr:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aira}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-receipt_ai}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://aira.madacoda.dev}
+      STORAGE_DRIVER: local
+      UPLOAD_DIR: /data/uploads
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Jakarta}
+      ENABLE_IN_PROCESS_WORKER: ${ENABLE_IN_PROCESS_WORKER:-true}
+      MAX_CONCURRENT_CV_JOBS: ${MAX_CONCURRENT_CV_JOBS:-2}
+      OMP_THREAD_LIMIT: "1"
+      MALLOC_ARENA_MAX: "2"
+      OCR_SERVICE_URL: http://ocr:8001
+      CV_PROVIDER: ${CV_PROVIDER:-auto}
+      CV_FALLBACK_PROVIDER: ${CV_FALLBACK_PROVIDER:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-auto}
+      EMBEDDING_DIMENSIONS: "768"
+      HYBRID_MAX_COSINE_DIST: ${HYBRID_MAX_COSINE_DIST:-0.48}
+      CHAT_PROVIDER: ${CHAT_PROVIDER:-auto}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:-}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      MAX_RECEIPTS_TOTAL: ${MAX_RECEIPTS_TOTAL:-200}
+      MAX_PARSER_STORAGE_BYTES: ${MAX_PARSER_STORAGE_BYTES:-2147483648}
+      MAX_PARSER_FILE_BYTES: ${MAX_PARSER_FILE_BYTES:-209715200}
+      MAX_PARSER_CONCURRENT_JOBS: ${MAX_PARSER_CONCURRENT_JOBS:-2}
+      MAX_UPLOADS_PER_USER_PER_HOUR: ${MAX_UPLOADS_PER_USER_PER_HOUR:-25}
+      FOOD_GATE_MODE: ${FOOD_GATE_MODE:-enforce}
+      REJECTION_SAMPLES: ${REJECTION_SAMPLES:-on}
+    ports:
+      - "127.0.0.1:${APP_PORT:-2200}:3000"
+    volumes:
+      - ./data/uploads:/data/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  aira_pgdata:

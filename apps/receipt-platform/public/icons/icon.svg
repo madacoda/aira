@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .aira-tile { fill: #00624F; stroke: none; }
+    .aira-bracket { stroke: #7EEBD0; stroke-opacity: 0.52; }
+    @media (prefers-color-scheme: dark) {
+      .aira-tile { fill: #0A6B57; stroke: #3BB293; stroke-width: 1; }
+      .aira-bracket { stroke: #6CF0CA; stroke-opacity: 0.62; }
+    }
+  </style>
+  <rect class="aira-tile" x="0.5" y="0.5" width="31" height="31" rx="7"/>
+  <path class="aira-bracket" d="M 4.2 7.4 V 4.2 H 7.4 M 24.6 4.2 H 27.8 V 7.4 M 4.2 24.6 V 27.8 H 7.4 M 24.6 27.8 H 27.8 V 24.6" fill="none" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M 14 7 L 18 7 L 21.16 16.8 L 17.66 16.8 L 16 11.66 L 14.34 16.8 L 10.84 16.8 Z M 9.33 21.5 L 12.83 21.5 L 11.7 25 L 8.2 25 Z M 19.17 21.5 L 22.67 21.5 L 23.8 25 L 20.3 25 Z" fill="#F8FBFA"/>
+  <rect x="6.2" y="18" width="19.6" height="2.3" rx="1.15" fill="#6CF0CA"/>
+</svg>

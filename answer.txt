@@ -1,0 +1,39 @@
+Engineering Knowledge AI Agent Test
+
+1. Describe differences between REST API, MCP in the context of AI.
+A: A REST API is a common way for one app to talk to another over HTTP requests.
+In AI apps, it lets my code call a hosted model like Gemini or Claude over HTTP without running the model myself. For example, a terminal app sends a prompt to Gemini and gets a reply back.
+With REST, I pick the endpoint when writing code. With MCP (Model Context Protocol), the AI client discovers available tools, resources, and prompts at runtime (often an MCP server wraps a REST API underneath).
+MCP is an open standard for connecting an AI model to outside tools and data, so it can work directly with an app under the permissions I allow.
+
+2. How REST API, MCP, can improve the AI use case.
+A: A model by itself only knows its training data and mostly just replies with text.
+REST APIs and MCP let it fetch live data and take real actions in an app instead of only giving instructions.
+For example, instead of explaining how to create a ticket, the AI can create the ticket itself, if I give it permission.
+REST APIs can do the same job with custom glue code, while MCP standardizes it so one connector works across many AI apps (M+N instead of M×N).
+
+3. How do you ensure that your AI agent answers correctly?
+A: I don't depend on the model alone, because no AI is always right.
+Just like in real life, important work gets double checked, so I build checks around the AI to catch mistakes before they reach the user.
+In AIRA, the chat gets receipt data from Postgres through read-only tools, and SQL calculates the totals, not the model.
+Before counting anything, a 3-way food gate rejects non-food receipts (like stationery) and deletes the uploaded image.
+If the system is not confident about what it read from a receipt, a person reviews it first.
+Weak search matches are dropped, and the agent is told to say it can't find the receipt instead of guessing.
+The answers link back to the receipts so the user can check them, and I run a fixed set of test questions to catch mistakes when something changes.
+
+4. Describe what can you do with Docker / Containerize environment in the context of AI
+A: In AI work, Docker is the whole setup. Dev, test, and prod run the same way without me installing every Python and system library by hand, and AI coding tools make writing Dockerfiles much faster.
+Docker also helps me run AI models locally. With tools like Docker Model Runner, Ollama, or vLLM, I can run an LLM on my own machine or server behind an OpenAI-compatible API, and my app calls it like any other service.
+In AIRA, the web app, OCR service, Postgres, and Qdrant run in separate containers, and the OCR model is already inside its image, so it doesn't need to download anything when it starts.
+
+5. How do you finetune the LLM model from raw ?
+A: First I check if it really needs fine-tuning, because a better prompt or RAG is often enough.
+Fine-tuning is good for teaching a style, format, or specific task, not for facts that change often.
+In AIRA I didn't fine-tune a model, because a pretrained OCR model, tools, and rules were enough. If it is needed, I would:
+- Clean the raw data, remove duplicates and personal info, and drop noisy rows, then turn it into input and answer examples.
+- Split the examples into training, validation, and test sets after deduplicating so similar rows don't leak across splits.
+- Choose an open model that fits the language, license, and hardware, and score it on the test set first.
+- Format examples with the model's chat template (and end-of-turn tokens).
+- Train with LoRA or QLoRA, because it needs much less GPU memory than full fine-tuning, and stop when the validation score stops improving.
+- Compare task accuracy, safety, and general skills against the base model on the same test set (and re-test after quantization if I quantize it), and only deploy it if it actually beats the base model.
+If "raw" means starting from random weights, that is pretraining, not fine-tuning, and it takes far more data and compute.

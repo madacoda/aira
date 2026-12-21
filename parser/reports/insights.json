@@ -1,0 +1,1233 @@
+{
+  "generated_at_utc": "2026-12-19T08:33:19+00:00",
+  "platform": "Windows 10 (AMD64)",
+  "analyzers_run": [
+    "tabular",
+    "cross_scale",
+    "vector_space"
+  ],
+  "total_elapsed_ms": 48992.22,
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "code": "UNSAFE_EMAIL_KEY_AT_SCALE",
+      "analyzer": "cross_scale",
+      "title": "Email collisions escalate at scale",
+      "detail": "1,249 duplicate email groups (max multiplicity 3x; 2x: 1,248, 3x: 1). Top example: meagan67@graham.com (3x).",
+      "evidence": {
+        "duplicate_groups": 1249,
+        "max_multiplicity": 3,
+        "histogram": {
+          "2": 1248,
+          "3": 1
+        }
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "QUOTED_COMMAS_PRESENT",
+      "analyzer": "tabular",
+      "title": "Embedded RFC 4180 commas require proper CSV parsing",
+      "detail": "33,083 quoted fields contain commas (33.08% of rows); naive split(',') will corrupt columns.",
+      "evidence": {
+        "embedded_comma_fields": 33083
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "UNSAFE_EMAIL_KEY",
+      "analyzer": "tabular",
+      "title": "Email is not unique",
+      "detail": "5 duplicate email groups found; Birthday Paradox projects ~2,000 pairs at 2M rows.",
+      "evidence": {
+        "duplicate_groups": 5,
+        "projected_2m_pairs": 2000
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "SYNTHETIC_INDEPENDENCE",
+      "analyzer": "tabular",
+      "title": "Columns appear independently sampled",
+      "detail": "Email==Website domain matches: 19/100,000 (0.019%); name in email local-part: 331/100,000 (0.331%).",
+      "evidence": {
+        "domain_matches": 19,
+        "name_in_email_either": 331
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "CATEGORICAL_OUTLIER",
+      "analyzer": "tabular",
+      "title": "Country frequency outliers above 3 sigma",
+      "detail": "Outliers over mean 411.52: Congo (835, +9.94\u03c3), Korea (820, +9.59\u03c3).",
+      "evidence": {
+        "outliers": [
+          {
+            "country": "Congo",
+            "count": 835,
+            "z_score": 9.94
+          },
+          {
+            "country": "Korea",
+            "count": 820,
+            "z_score": 9.59
+          }
+        ]
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "RIGHT_CENSORED_PERIOD",
+      "analyzer": "tabular",
+      "title": "Year 2022 is right-censored",
+      "detail": "Raw 2022 count (16,891) is 59.4% below full-year average (41,554.5), but ends on 2022-05-29 (149 days); rate is 113.36/day vs 113.69/day full-year average.",
+      "evidence": {
+        "year": "2022",
+        "count": 16891,
+        "active_days": 149,
+        "active_end": "2022-05-29",
+        "rows_per_day": 113.36,
+        "full_year_avg_count": 41554.5,
+        "full_year_avg_rate": 113.69,
+        "raw_drop_pct": 59.4
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "VOCABULARY_SATURATION",
+      "analyzer": "cross_scale",
+      "title": "Column 'cities' saturates early under scaling",
+      "detail": "Over 20.0x more rows, unique 'cities' grew only 2.44x (49,154 to 119,928, elasticity 0.122).",
+      "evidence": {
+        "column": "cities",
+        "unique_100k": 49154,
+        "unique_2m": 119928,
+        "growth_ratio": 2.44,
+        "elasticity": 0.122
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "RIGHT_CENSORED_PERIOD_2M",
+      "analyzer": "cross_scale",
+      "title": "2M year 2022 is right-censored",
+      "detail": "Raw 2022 count (338,563) is 59.2% below full-year average (830,718.5), ending 2022-05-30 (150 days); rate is 2257.09/day.",
+      "evidence": {
+        "year": "2022",
+        "count": 338563,
+        "active_days": 150,
+        "active_end": "2022-05-30",
+        "rows_per_day": 2257.09,
+        "full_year_avg_count": 830718.5,
+        "full_year_avg_rate": 2272.83,
+        "raw_drop_pct": 59.2
+      }
+    },
+    {
+      "severity": "WARN",
+      "code": "EMBEDDING_ANISOTROPY",
+      "analyzer": "vector_space",
+      "title": "Static field labels inflate baseline cosine similarity",
+      "detail": "With labels mean cosine is 0.5755 vs raw values 0.1327 (4.34x reduction).",
+      "evidence": {
+        "pairs_sampled": 500,
+        "pool_rows": 2000,
+        "with_static_labels": {
+          "mean": 0.5755,
+          "median": 0.5791,
+          "p95": 0.6625,
+          "max": 0.7215
+        },
+        "raw_values_only": {
+          "mean": 0.1327,
+          "median": 0.1326,
+          "p95": 0.2779,
+          "max": 0.3797
+        },
+        "reduction_factor": 4.34
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "COMPLETENESS_CLEAN",
+      "analyzer": "tabular",
+      "title": "Zero null or blank cells",
+      "detail": "All 12 columns are populated across 100,000 rows.",
+      "evidence": {
+        "rows": 100000
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "PRIMARY_KEY_SAFE",
+      "analyzer": "tabular",
+      "title": "Customer Id is unique",
+      "detail": "100,000 unique Customer Id values (15 chars).",
+      "evidence": {
+        "unique": 100000
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "INDEPENDENT_DATASETS",
+      "analyzer": "cross_scale",
+      "title": "100k and 2M datasets share zero Customer Ids",
+      "detail": "Customer Id overlap is 0; Email overlap is 113; max date delta is 1 day(s).",
+      "evidence": {
+        "customer_id_overlap": 0,
+        "email_overlap": 113,
+        "date_span_delta_days": 1
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "PRIMARY_KEY_SAFE_AT_SCALE",
+      "analyzer": "cross_scale",
+      "title": "Customer Id remains unique at scale",
+      "detail": "2,000,000 unique Customer Ids with 0 duplicates.",
+      "evidence": {
+        "unique": 2000000
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "HLL_SKETCH_VERIFIED",
+      "analyzer": "cross_scale",
+      "title": "Rust 16 KB HyperLogLog accuracy verified",
+      "detail": "Max relative error vs DuckDB exact is 0.389%.",
+      "evidence": {
+        "max_rel_error_pct": 0.389
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "VECTOR_PARITY_VERIFIED",
+      "analyzer": "vector_space",
+      "title": "Vector index and cosine parity verified",
+      "detail": "100,000/100,000 indexed vectors, max |custom - qdrant|=1.226e-07.",
+      "evidence": {
+        "points_count": 100000,
+        "indexed_vectors_count": 100000,
+        "max_abs_custom_minus_qdrant": 1.2260047632661752e-07
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "DOMINANT_SIMILARITY_DRIVER",
+      "analyzer": "vector_space",
+      "title": "Country dominates top-1 nearest-neighbor matches",
+      "detail": "40.7% (61/150) share Country vs 0.42% random (97.8x lift).",
+      "evidence": {
+        "sample_count": 150,
+        "scores": {
+          "mean": 0.7819,
+          "median": 0.7814,
+          "p95": 0.8212,
+          "max": 0.8562
+        },
+        "same_country": 61,
+        "same_country_pct": 40.7,
+        "same_company": 1,
+        "same_company_pct": 0.7,
+        "same_city": 0,
+        "same_city_pct": 0.0,
+        "same_year": 95,
+        "same_year_pct": 63.3,
+        "country_random_baseline_pct": 0.42,
+        "country_lift": 97.8
+      }
+    },
+    {
+      "severity": "INFO",
+      "code": "NEAR_DUPLICATES_DETECTED",
+      "analyzer": "vector_space",
+      "title": "Near-duplicate profile pairs found",
+      "detail": "10 pair(s) scored >= 0.80 (top 0.8562).",
+      "evidence": {
+        "count": 10,
+        "top_score": 0.8562
+      }
+    }
+  ],
+  "outputs": {
+    "tabular": {
+      "name": "tabular",
+      "elapsed_ms": 525.79,
+      "metrics": {
+        "file": "customers-100000.csv",
+        "file_bytes": 17317579,
+        "engine": "duckdb 2.0.1",
+        "schema_columns": [
+          "Index",
+          "Customer Id",
+          "First Name",
+          "Last Name",
+          "Company",
+          "City",
+          "Country",
+          "Phone 1",
+          "Phone 2",
+          "Email",
+          "Subscription Date",
+          "Website"
+        ],
+        "rows": 100000,
+        "null_counts": {
+          "Index": 0,
+          "Customer Id": 0,
+          "First Name": 0,
+          "Last Name": 0,
+          "Company": 0,
+          "City": 0,
+          "Country": 0,
+          "Phone 1": 0,
+          "Phone 2": 0,
+          "Email": 0,
+          "Subscription Date": 0,
+          "Website": 0
+        },
+        "total_nulls": 0,
+        "embedded_comma_fields": 33083,
+        "index_integrity": {
+          "min_index": 1,
+          "max_index": 100000,
+          "distinct_indices": 100000,
+          "contiguous": true
+        },
+        "customer_id": {
+          "unique": 100000,
+          "duplicates": 0,
+          "min_len": 15,
+          "max_len": 15
+        },
+        "email": {
+          "unique": 99995,
+          "duplicate_groups": 5,
+          "birthday_paradox_2m_projected_pairs": 2000,
+          "examples": {
+            "imitchell@church.com": [
+              {
+                "index": 85113,
+                "customer_id": "5BcEBD82eBFf102",
+                "name": "Charles Freeman",
+                "country": "American Samoa"
+              },
+              {
+                "index": 93819,
+                "customer_id": "DDdA80d1beD99b6",
+                "name": "Joshua Gallegos",
+                "country": "El Salvador"
+              }
+            ],
+            "julia03@briggs.com": [
+              {
+                "index": 90752,
+                "customer_id": "8A2E9e5af981CBd",
+                "name": "Alvin Stephens",
+                "country": "Liechtenstein"
+              },
+              {
+                "index": 96682,
+                "customer_id": "64ff4a97cCF99Da",
+                "name": "Kathy Rojas",
+                "country": "Ghana"
+              }
+            ],
+            "kwalls@white.com": [
+              {
+                "index": 18197,
+                "customer_id": "EdAD6f6E81F68Fc",
+                "name": "Alison Archer",
+                "country": "Central African Republic"
+              },
+              {
+                "index": 95617,
+                "customer_id": "d44BCA84DEAf5EB",
+                "name": "Lindsey Carson",
+                "country": "Dominica"
+              }
+            ],
+            "ushields@saunders.com": [
+              {
+                "index": 31998,
+                "customer_id": "B29Fb3EF18604f8",
+                "name": "Jaclyn Torres",
+                "country": "Kyrgyz Republic"
+              },
+              {
+                "index": 73004,
+                "customer_id": "C2DB1665c793Df8",
+                "name": "Cristina Cox",
+                "country": "Montenegro"
+              }
+            ],
+            "vgeorge@mendoza.com": [
+              {
+                "index": 30557,
+                "customer_id": "b0E5A8E4E2beF72",
+                "name": "Tammy Ramirez",
+                "country": "Sweden"
+              },
+              {
+                "index": 71529,
+                "customer_id": "b6Bcf35CE3e63b6",
+                "name": "Kenneth Mcpherson",
+                "country": "Finland"
+              }
+            ]
+          }
+        },
+        "synthetic_forensics": {
+          "email_domain_matches_website_domain": 19,
+          "match_rate_pct": 0.019,
+          "name_in_email_local_part": {
+            "first_name": 181,
+            "last_name": 150,
+            "either": 331,
+            "either_rate_pct": 0.331
+          }
+        },
+        "company_grammar": {
+          "counts": {
+            "hyphenated": 33466,
+            "suffixed": 33451,
+            "three_name_comma": 33083
+          },
+          "suffixes": {
+            "Group": 5641,
+            "Ltd": 5616,
+            "LLC": 5580,
+            "and Sons": 5551,
+            "PLC": 5548,
+            "Inc": 5515
+          }
+        },
+        "cardinalities": {
+          "cities": 49154,
+          "companies": 71994,
+          "countries": 243,
+          "email_domains": 38322
+        },
+        "country_stats": {
+          "mean": 411.52,
+          "std": 42.6,
+          "top_5": [
+            {
+              "country": "Congo",
+              "count": 835
+            },
+            {
+              "country": "Korea",
+              "count": 820
+            },
+            {
+              "country": "Saudi Arabia",
+              "count": 463
+            },
+            {
+              "country": "Pitcairn Islands",
+              "count": 456
+            },
+            {
+              "country": "Saint Martin",
+              "count": 453
+            }
+          ],
+          "outliers_z_gt_3": [
+            {
+              "country": "Congo",
+              "count": 835,
+              "z_score": 9.94
+            },
+            {
+              "country": "Korea",
+              "count": 820,
+              "z_score": 9.59
+            }
+          ]
+        },
+        "temporal": {
+          "min_date": "2020-01-01",
+          "max_date": "2022-05-29",
+          "calendar_days_expected": 880,
+          "calendar_days_present": 880,
+          "missing_days": 0,
+          "months": 29,
+          "min_month": {
+            "month": "2021-02",
+            "count": 3106
+          },
+          "max_month": {
+            "month": "2020-12",
+            "count": 3616
+          },
+          "yearly_cohorts": [
+            {
+              "year": "2020",
+              "count": 41898,
+              "active_start": "2020-01-01",
+              "active_end": "2020-12-31",
+              "active_days": 366,
+              "rows_per_day": 114.48
+            },
+            {
+              "year": "2021",
+              "count": 41211,
+              "active_start": "2021-01-01",
+              "active_end": "2021-12-31",
+              "active_days": 365,
+              "rows_per_day": 112.91
+            },
+            {
+              "year": "2022",
+              "count": 16891,
+              "active_start": "2022-01-01",
+              "active_end": "2022-05-29",
+              "active_days": 149,
+              "rows_per_day": 113.36
+            }
+          ]
+        },
+        "website": {
+          "schemes": {
+            "https": 50184,
+            "http": 49816
+          },
+          "tlds": {
+            "com": 59962,
+            "net": 10063,
+            "info": 10050,
+            "biz": 10019,
+            "org": 9906
+          }
+        },
+        "phones": {
+          "phone1_with_ext": 59954,
+          "phone2_with_ext": 60090,
+          "phone1_ext_pct": 59.95,
+          "phone2_ext_pct": 60.09,
+          "phone1_shapes": {
+            "(XXX)...": 20202,
+            "XXX.XXX.XXXX": 20035,
+            "XXX-XXX-XXXX": 19999,
+            "+1-XXX-...": 15951,
+            "001-XXX-...": 15920,
+            "digits_or_other": 7893
+          }
+        },
+        "top_10": {
+          "email_domains": [
+            {
+              "value": "mckee.com",
+              "count": 59
+            },
+            {
+              "value": "pugh.com",
+              "count": 59
+            },
+            {
+              "value": "lawrence.com",
+              "count": 57
+            },
+            {
+              "value": "terrell.com",
+              "count": 57
+            },
+            {
+              "value": "delgado.com",
+              "count": 56
+            },
+            {
+              "value": "gaines.com",
+              "count": 56
+            },
+            {
+              "value": "romero.com",
+              "count": 56
+            },
+            {
+              "value": "fitzpatrick.com",
+              "count": 55
+            },
+            {
+              "value": "glass.com",
+              "count": 55
+            },
+            {
+              "value": "jacobson.com",
+              "count": 55
+            }
+          ],
+          "cities": [
+            {
+              "value": "Lake Frederick",
+              "count": 16
+            },
+            {
+              "value": "East Jeremy",
+              "count": 15
+            },
+            {
+              "value": "East Lee",
+              "count": 15
+            },
+            {
+              "value": "New Christopher",
+              "count": 15
+            },
+            {
+              "value": "West Alec",
+              "count": 15
+            },
+            {
+              "value": "Lake Alexander",
+              "count": 14
+            },
+            {
+              "value": "New Wayne",
+              "count": 14
+            },
+            {
+              "value": "West Bailey",
+              "count": 14
+            },
+            {
+              "value": "East Clifford",
+              "count": 13
+            },
+            {
+              "value": "Lake Kelly",
+              "count": 13
+            }
+          ],
+          "companies": [
+            {
+              "value": "Campbell Ltd",
+              "count": 17
+            },
+            {
+              "value": "Wilkerson Ltd",
+              "count": 17
+            },
+            {
+              "value": "Acosta Ltd",
+              "count": 16
+            },
+            {
+              "value": "Booker and Sons",
+              "count": 16
+            },
+            {
+              "value": "Gregory Group",
+              "count": 15
+            },
+            {
+              "value": "Mccarty and Sons",
+              "count": 15
+            },
+            {
+              "value": "Mckenzie PLC",
+              "count": 15
+            },
+            {
+              "value": "Ellison Inc",
+              "count": 14
+            },
+            {
+              "value": "Farmer Ltd",
+              "count": 14
+            },
+            {
+              "value": "Garza Group",
+              "count": 14
+            }
+          ]
+        },
+        "row_char_length_percentiles": {
+          "p50": 158.0,
+          "p95": 183.0,
+          "p99": 196.0,
+          "max": 234
+        }
+      },
+      "findings": [
+        {
+          "severity": "INFO",
+          "code": "COMPLETENESS_CLEAN",
+          "analyzer": "tabular",
+          "title": "Zero null or blank cells",
+          "detail": "All 12 columns are populated across 100,000 rows.",
+          "evidence": {
+            "rows": 100000
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "QUOTED_COMMAS_PRESENT",
+          "analyzer": "tabular",
+          "title": "Embedded RFC 4180 commas require proper CSV parsing",
+          "detail": "33,083 quoted fields contain commas (33.08% of rows); naive split(',') will corrupt columns.",
+          "evidence": {
+            "embedded_comma_fields": 33083
+          }
+        },
+        {
+          "severity": "INFO",
+          "code": "PRIMARY_KEY_SAFE",
+          "analyzer": "tabular",
+          "title": "Customer Id is unique",
+          "detail": "100,000 unique Customer Id values (15 chars).",
+          "evidence": {
+            "unique": 100000
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "UNSAFE_EMAIL_KEY",
+          "analyzer": "tabular",
+          "title": "Email is not unique",
+          "detail": "5 duplicate email groups found; Birthday Paradox projects ~2,000 pairs at 2M rows.",
+          "evidence": {
+            "duplicate_groups": 5,
+            "projected_2m_pairs": 2000
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "SYNTHETIC_INDEPENDENCE",
+          "analyzer": "tabular",
+          "title": "Columns appear independently sampled",
+          "detail": "Email==Website domain matches: 19/100,000 (0.019%); name in email local-part: 331/100,000 (0.331%).",
+          "evidence": {
+            "domain_matches": 19,
+            "name_in_email_either": 331
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "CATEGORICAL_OUTLIER",
+          "analyzer": "tabular",
+          "title": "Country frequency outliers above 3 sigma",
+          "detail": "Outliers over mean 411.52: Congo (835, +9.94\u03c3), Korea (820, +9.59\u03c3).",
+          "evidence": {
+            "outliers": [
+              {
+                "country": "Congo",
+                "count": 835,
+                "z_score": 9.94
+              },
+              {
+                "country": "Korea",
+                "count": 820,
+                "z_score": 9.59
+              }
+            ]
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "RIGHT_CENSORED_PERIOD",
+          "analyzer": "tabular",
+          "title": "Year 2022 is right-censored",
+          "detail": "Raw 2022 count (16,891) is 59.4% below full-year average (41,554.5), but ends on 2022-05-29 (149 days); rate is 113.36/day vs 113.69/day full-year average.",
+          "evidence": {
+            "year": "2022",
+            "count": 16891,
+            "active_days": 149,
+            "active_end": "2022-05-29",
+            "rows_per_day": 113.36,
+            "full_year_avg_count": 41554.5,
+            "full_year_avg_rate": 113.69,
+            "raw_drop_pct": 59.4
+          }
+        }
+      ]
+    },
+    "cross_scale": {
+      "name": "cross_scale",
+      "elapsed_ms": 46923.8,
+      "metrics": {
+        "source_zip": "customers-2000000.zip",
+        "zip_bytes": 109965875,
+        "uncompressed_csv_bytes": 349416788,
+        "rows_100k": 100000,
+        "exact_rows": 2000000,
+        "scale_factor": 20.0,
+        "duckdb_memory_limit": "256MB",
+        "duckdb_threads": 2,
+        "rust_stream_elapsed_ms": 26762.79,
+        "rust_stream_memory": {
+          "label": "insights_tier_a_rust_2m",
+          "elapsed_s": 26.7637,
+          "start_rss_mb": 106.68,
+          "end_rss_mb": 107.4,
+          "peak_rss_mb": 110.79,
+          "delta_rss_mb": 4.11,
+          "steady_state_drift_mb": -3.33,
+          "peak_wset_mb": 169.06,
+          "sample_count": 431
+        },
+        "rust_total_nulls": 0,
+        "rust_embedded_comma_fields": 665839,
+        "rust_email_matches_website": 343,
+        "rust_by_scheme": {
+          "https": 999582,
+          "http": 1000418
+        },
+        "rust_by_tld": {
+          "org": 199573,
+          "info": 200999,
+          "com": 1199998,
+          "net": 199925,
+          "biz": 199505
+        },
+        "rust_phone1_ext": 1199354,
+        "rust_phone2_ext": 1199031,
+        "exact_parity_verified": true,
+        "index_integrity_2m": {
+          "min_index": 1,
+          "max_index": 2000000,
+          "distinct_indices": 2000000,
+          "contiguous": true
+        },
+        "exact_unique_customer_ids": 2000000,
+        "exact_duplicate_customer_ids": 0,
+        "exact_unique_emails": 1998750,
+        "email_collisions": {
+          "duplicate_groups": 1249,
+          "max_multiplicity": 3,
+          "histogram": {
+            "2": 1248,
+            "3": 1
+          },
+          "top_examples": [
+            {
+              "email": "meagan67@graham.com",
+              "count": 3
+            },
+            {
+              "email": "aberry@hood.com",
+              "count": 2
+            },
+            {
+              "email": "abrock@mejia.com",
+              "count": 2
+            },
+            {
+              "email": "acase@howard.com",
+              "count": 2
+            },
+            {
+              "email": "adam40@riggs.com",
+              "count": 2
+            }
+          ]
+        },
+        "overlap_100k_vs_2m": {
+          "customer_id_overlap": 0,
+          "email_overlap": 113,
+          "date_span_delta_days": 1
+        },
+        "country_stats_2m": {
+          "count": 243,
+          "mean": 8230.45,
+          "std": 733.96,
+          "congo": 16208,
+          "korea": 16240,
+          "outliers_z_gt_3": [
+            {
+              "country": "Korea",
+              "count": 16240,
+              "z_score": 10.91
+            },
+            {
+              "country": "Congo",
+              "count": 16208,
+              "z_score": 10.87
+            }
+          ]
+        },
+        "temporal_2m": {
+          "min_date": "2020-01-01",
+          "max_date": "2022-05-30",
+          "calendar_days_expected": 881,
+          "calendar_days_present": 881,
+          "missing_days": 0,
+          "yearly_cohorts": [
+            {
+              "year": "2020",
+              "count": 831045,
+              "active_start": "2020-01-01",
+              "active_end": "2020-12-31",
+              "active_days": 366,
+              "rows_per_day": 2270.61
+            },
+            {
+              "year": "2021",
+              "count": 830392,
+              "active_start": "2021-01-01",
+              "active_end": "2021-12-31",
+              "active_days": 365,
+              "rows_per_day": 2275.05
+            },
+            {
+              "year": "2022",
+              "count": 338563,
+              "active_start": "2022-01-01",
+              "active_end": "2022-05-30",
+              "active_days": 150,
+              "rows_per_day": 2257.09
+            }
+          ]
+        },
+        "cardinality_saturation": {
+          "cities": {
+            "unique_100k": 49154,
+            "unique_2m": 119928,
+            "growth_ratio": 2.44,
+            "elasticity": 0.122
+          },
+          "companies": {
+            "unique_100k": 71994,
+            "unique_2m": 1158713,
+            "growth_ratio": 16.09,
+            "elasticity": 0.805
+          },
+          "email_domains": {
+            "unique_100k": 38322,
+            "unique_2m": 592802,
+            "growth_ratio": 15.47,
+            "elasticity": 0.773
+          },
+          "countries": {
+            "unique_100k": 243,
+            "unique_2m": 243,
+            "growth_ratio": 1.0,
+            "elasticity": 0.05
+          }
+        },
+        "hll_accuracy_audit": {
+          "customer_id": {
+            "exact": 2000000,
+            "hll_estimate": 1995246,
+            "rel_error_pct": 0.238
+          },
+          "email": {
+            "exact": 1998750,
+            "hll_estimate": 2005487,
+            "rel_error_pct": 0.337
+          },
+          "city": {
+            "exact": 119928,
+            "hll_estimate": 120394,
+            "rel_error_pct": 0.389
+          },
+          "company": {
+            "exact": 1158713,
+            "hll_estimate": 1157161,
+            "rel_error_pct": 0.134
+          },
+          "email_domain": {
+            "exact": 592802,
+            "hll_estimate": 591773,
+            "rel_error_pct": 0.174
+          }
+        }
+      },
+      "findings": [
+        {
+          "severity": "INFO",
+          "code": "INDEPENDENT_DATASETS",
+          "analyzer": "cross_scale",
+          "title": "100k and 2M datasets share zero Customer Ids",
+          "detail": "Customer Id overlap is 0; Email overlap is 113; max date delta is 1 day(s).",
+          "evidence": {
+            "customer_id_overlap": 0,
+            "email_overlap": 113,
+            "date_span_delta_days": 1
+          }
+        },
+        {
+          "severity": "INFO",
+          "code": "PRIMARY_KEY_SAFE_AT_SCALE",
+          "analyzer": "cross_scale",
+          "title": "Customer Id remains unique at scale",
+          "detail": "2,000,000 unique Customer Ids with 0 duplicates.",
+          "evidence": {
+            "unique": 2000000
+          }
+        },
+        {
+          "severity": "CRITICAL",
+          "code": "UNSAFE_EMAIL_KEY_AT_SCALE",
+          "analyzer": "cross_scale",
+          "title": "Email collisions escalate at scale",
+          "detail": "1,249 duplicate email groups (max multiplicity 3x; 2x: 1,248, 3x: 1). Top example: meagan67@graham.com (3x).",
+          "evidence": {
+            "duplicate_groups": 1249,
+            "max_multiplicity": 3,
+            "histogram": {
+              "2": 1248,
+              "3": 1
+            }
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "VOCABULARY_SATURATION",
+          "analyzer": "cross_scale",
+          "title": "Column 'cities' saturates early under scaling",
+          "detail": "Over 20.0x more rows, unique 'cities' grew only 2.44x (49,154 to 119,928, elasticity 0.122).",
+          "evidence": {
+            "column": "cities",
+            "unique_100k": 49154,
+            "unique_2m": 119928,
+            "growth_ratio": 2.44,
+            "elasticity": 0.122
+          }
+        },
+        {
+          "severity": "INFO",
+          "code": "HLL_SKETCH_VERIFIED",
+          "analyzer": "cross_scale",
+          "title": "Rust 16 KB HyperLogLog accuracy verified",
+          "detail": "Max relative error vs DuckDB exact is 0.389%.",
+          "evidence": {
+            "max_rel_error_pct": 0.389
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "RIGHT_CENSORED_PERIOD_2M",
+          "analyzer": "cross_scale",
+          "title": "2M year 2022 is right-censored",
+          "detail": "Raw 2022 count (338,563) is 59.2% below full-year average (830,718.5), ending 2022-05-30 (150 days); rate is 2257.09/day.",
+          "evidence": {
+            "year": "2022",
+            "count": 338563,
+            "active_days": 150,
+            "active_end": "2022-05-30",
+            "rows_per_day": 2257.09,
+            "full_year_avg_count": 830718.5,
+            "full_year_avg_rate": 2272.83,
+            "raw_drop_pct": 59.2
+          }
+        }
+      ]
+    },
+    "vector_space": {
+      "name": "vector_space",
+      "elapsed_ms": 1528.08,
+      "metrics": {
+        "embedder": "model2vec:minishlab/potion-base-8M",
+        "collection": {
+          "name": "customers_100k",
+          "status": "green",
+          "points_count": 100000,
+          "indexed_vectors_count": 100000,
+          "segments_count": 2,
+          "dim": 256,
+          "on_disk": true,
+          "quantization_type": "int8",
+          "quantization_always_ram": true
+        },
+        "max_abs_custom_minus_qdrant": 1.2260047632661752e-07,
+        "near_dupe_threshold": 0.8,
+        "anisotropy": {
+          "pairs_sampled": 500,
+          "pool_rows": 2000,
+          "with_static_labels": {
+            "mean": 0.5755,
+            "median": 0.5791,
+            "p95": 0.6625,
+            "max": 0.7215
+          },
+          "raw_values_only": {
+            "mean": 0.1327,
+            "median": 0.1326,
+            "p95": 0.2779,
+            "max": 0.3797
+          },
+          "reduction_factor": 4.34
+        },
+        "nn1_attribution": {
+          "sample_count": 150,
+          "scores": {
+            "mean": 0.7819,
+            "median": 0.7814,
+            "p95": 0.8212,
+            "max": 0.8562
+          },
+          "same_country": 61,
+          "same_country_pct": 40.7,
+          "same_company": 1,
+          "same_company_pct": 0.7,
+          "same_city": 0,
+          "same_city_pct": 0.0,
+          "same_year": 95,
+          "same_year_pct": 63.3,
+          "country_random_baseline_pct": 0.42,
+          "country_lift": 97.8
+        },
+        "near_duplicates": [
+          {
+            "id_a": 142,
+            "id_b": 13727,
+            "custom_cosine": 0.8562,
+            "qdrant_score": 0.8562,
+            "profile_a": "Amber Taylor | Rowe Ltd | East Nathanview, Bouvet Island (Bouvetoya)",
+            "profile_b": "Jane Chung | Rowe Group | East Terry, Bouvet Island (Bouvetoya)"
+          },
+          {
+            "id_a": 142,
+            "id_b": 56705,
+            "custom_cosine": 0.8397,
+            "qdrant_score": 0.8397,
+            "profile_a": "Amber Taylor | Rowe Ltd | East Nathanview, Bouvet Island (Bouvetoya)",
+            "profile_b": "Belinda Long | Griffin LLC | South Roy, Bouvet Island (Bouvetoya)"
+          },
+          {
+            "id_a": 142,
+            "id_b": 38100,
+            "custom_cosine": 0.8392,
+            "qdrant_score": 0.8392,
+            "profile_a": "Amber Taylor | Rowe Ltd | East Nathanview, Bouvet Island (Bouvetoya)",
+            "profile_b": "Tyler Morton | Cooper Inc | Vaughanbury, Bouvet Island (Bouvetoya)"
+          },
+          {
+            "id_a": 142,
+            "id_b": 44133,
+            "custom_cosine": 0.8385,
+            "qdrant_score": 0.8385,
+            "profile_a": "Amber Taylor | Rowe Ltd | East Nathanview, Bouvet Island (Bouvetoya)",
+            "profile_b": "Shane Crane | Yu and Sons | Valentineside, Bouvet Island (Bouvetoya)"
+          },
+          {
+            "id_a": 115,
+            "id_b": 81359,
+            "custom_cosine": 0.837,
+            "qdrant_score": 0.837,
+            "profile_a": "Brianna Lloyd | Perry-Vang | Nicholasshire, Svalbard & Jan Mayen Islands",
+            "profile_b": "Kiara Douglas | Stark Ltd | Ericland, Svalbard & Jan Mayen Islands"
+          },
+          {
+            "id_a": 87,
+            "id_b": 85208,
+            "custom_cosine": 0.8356,
+            "qdrant_score": 0.8356,
+            "profile_a": "Joan Donaldson | Wilkerson LLC | Lauriemouth, Armenia",
+            "profile_b": "Leah Boone | Wilkerson LLC | Port Danabury, Isle of Man"
+          },
+          {
+            "id_a": 111,
+            "id_b": 26029,
+            "custom_cosine": 0.8315,
+            "qdrant_score": 0.8315,
+            "profile_a": "Selena Howe | Fernandez LLC | Meredithville, Netherlands Antilles",
+            "profile_b": "Deanna Bird | Hansen Inc | Selenaton, Netherlands Antilles"
+          },
+          {
+            "id_a": 13,
+            "id_b": 56047,
+            "custom_cosine": 0.8288,
+            "qdrant_score": 0.8288,
+            "profile_a": "Aaron Davies | Lowe LLC | South Travis, Sudan",
+            "profile_b": "Spencer Johnston | Kane LLC | New Brad, Rwanda"
+          },
+          {
+            "id_a": 95,
+            "id_b": 54589,
+            "custom_cosine": 0.8261,
+            "qdrant_score": 0.8261,
+            "profile_a": "Shawn Acosta | Clay, Malone and Russell | Rebeccaborough, Bouvet Island (Bouvetoya)",
+            "profile_b": "Bailey Madden | Norton-Barajas | Foxborough, Bouvet Island (Bouvetoya)"
+          },
+          {
+            "id_a": 87,
+            "id_b": 41392,
+            "custom_cosine": 0.8246,
+            "qdrant_score": 0.8246,
+            "profile_a": "Joan Donaldson | Wilkerson LLC | Lauriemouth, Armenia",
+            "profile_b": "Clayton Gomez | Smith LLC | New Kathyhaven, Russian Federation"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "INFO",
+          "code": "VECTOR_PARITY_VERIFIED",
+          "analyzer": "vector_space",
+          "title": "Vector index and cosine parity verified",
+          "detail": "100,000/100,000 indexed vectors, max |custom - qdrant|=1.226e-07.",
+          "evidence": {
+            "points_count": 100000,
+            "indexed_vectors_count": 100000,
+            "max_abs_custom_minus_qdrant": 1.2260047632661752e-07
+          }
+        },
+        {
+          "severity": "WARN",
+          "code": "EMBEDDING_ANISOTROPY",
+          "analyzer": "vector_space",
+          "title": "Static field labels inflate baseline cosine similarity",
+          "detail": "With labels mean cosine is 0.5755 vs raw values 0.1327 (4.34x reduction).",
+          "evidence": {
+            "pairs_sampled": 500,
+            "pool_rows": 2000,
+            "with_static_labels": {
+              "mean": 0.5755,
+              "median": 0.5791,
+              "p95": 0.6625,
+              "max": 0.7215
+            },
+            "raw_values_only": {
+              "mean": 0.1327,
+              "median": 0.1326,
+              "p95": 0.2779,
+              "max": 0.3797
+            },
+            "reduction_factor": 4.34
+          }
+        },
+        {
+          "severity": "INFO",
+          "code": "DOMINANT_SIMILARITY_DRIVER",
+          "analyzer": "vector_space",
+          "title": "Country dominates top-1 nearest-neighbor matches",
+          "detail": "40.7% (61/150) share Country vs 0.42% random (97.8x lift).",
+          "evidence": {
+            "sample_count": 150,
+            "scores": {
+              "mean": 0.7819,
+              "median": 0.7814,
+              "p95": 0.8212,
+              "max": 0.8562
+            },
+            "same_country": 61,
+            "same_country_pct": 40.7,
+            "same_company": 1,
+            "same_company_pct": 0.7,
+            "same_city": 0,
+            "same_city_pct": 0.0,
+            "same_year": 95,
+            "same_year_pct": 63.3,
+            "country_random_baseline_pct": 0.42,
+            "country_lift": 97.8
+          }
+        },
+        {
+          "severity": "INFO",
+          "code": "NEAR_DUPLICATES_DETECTED",
+          "analyzer": "vector_space",
+          "title": "Near-duplicate profile pairs found",
+          "detail": "10 pair(s) scored >= 0.80 (top 0.8562).",
+          "evidence": {
+            "count": 10,
+            "top_score": 0.8562
+          }
+        }
+      ]
+    }
+  }
+}

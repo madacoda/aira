@@ -1,0 +1,53 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: aira-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333" # REST API & Web Dashboard (/dashboard)
+      - "127.0.0.1:6334:6334" # gRPC API (high-throughput bulk upsert)
+    volumes:
+      # MANDATORY on Windows Docker Desktop/WSL2: named Linux ext4 volume, NEVER C:\ NTFS bind-mount!
+      - qdrant_storage:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__ENABLE_CORS=false
+      - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY:-aira-local-dev-key}
+    # Sized safely for this host's 3.825 GiB WSL2 Docker VM shared with other containers.
+    # For full 2M-row HNSW Docker indexing, raise .wslconfig memory to >= 8 GB first.
+    mem_limit: 1536m
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /healthz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  aira:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: aira:latest
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_HTTP_PORT=6333
+      - QDRANT_GRPC_PORT=6334
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-aira-local-dev-key}
+      - AIRA_WORKSPACE_ROOT=/app
+      - HF_HUB_DISABLE_SYMLINKS_WARNING=1
+    volumes:
+      - ../../strategies/files/sheets:/app/strategies/files/sheets:ro
+      - ../reports:/app/reports
+      - ../../strategies/results:/app/strategies/results
+      - hf_cache:/home/aira/.cache/huggingface
+    mem_limit: 1024m
+
+volumes:
+  qdrant_storage:
+  hf_cache:

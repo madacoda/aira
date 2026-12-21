@@ -1,0 +1,1 @@
+AIRA food receipt tracker showing a verified Kopi Kenangan SCBD receipt in IDR with scanned line items and total.

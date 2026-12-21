@@ -1,0 +1,14 @@
+Dockerfile
+.dockerignore
+node_modules
+.next
+out
+.git
+.env
+.env.*
+!.env.example
+data/
+coverage/
+evals/output/
+README.md
+*.log

@@ -1,0 +1,16 @@
+# Native Windows qdrant.exe fallback configuration (used when Docker daemon is stopped)
+log_level: INFO
+
+storage:
+  storage_path: .qdrant_data/storage
+  snapshots_path: .qdrant_data/snapshots
+  on_disk_payload: true
+
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334
+  enable_cors: false
+  enable_static_content: true
+
+telemetry_disabled: true

@@ -1,0 +1,86 @@
+stages: [test, build, scan, release]
+
+variables:
+  APP_DIR: apps/receipt-platform
+  IMAGE_CANDIDATE: $CI_REGISTRY_IMAGE/receipt-platform:ci-$CI_COMMIT_SHORT_SHA
+  IMAGE_CACHE: $CI_REGISTRY_IMAGE/receipt-platform/cache:buildkit
+  DOCKER_TLS_CERTDIR: "/certs"
+
+.parser_changes:
+  rules:
+    - changes: ["parser/**/*", ".gitlab-ci.yml"]
+
+.receipt_changes:
+  rules:
+    - changes: ["apps/receipt-platform/**/*", "parser/Cargo.toml", "parser/Cargo.lock", "parser/src/**/*", ".gitlab-ci.yml"]
+
+test:parser-verify:
+  extends: .parser_changes
+  stage: test
+  image: rust:1-slim-bookworm
+  cache:
+    key: { files: ["parser/Cargo.lock", "parser/uv.lock"] }
+    paths: ["parser/target/", ".uv-cache/"]
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - cargo test --manifest-path parser/Cargo.toml --lib --no-default-features
+    - cargo build --manifest-path parser/Cargo.toml --release --no-default-features --bin aira-csv-inspect
+    - cd parser
+    - UV_CACHE_DIR="$CI_PROJECT_DIR/.uv-cache" uv sync --python 3.11 --frozen --group dev
+    - uv run pytest -q
+
+test:receipt-verify:
+  extends: .receipt_changes
+  stage: test
+  image: oven/bun:1.3-slim
+  services:
+    - name: pgvector/pgvector:pg17
+      alias: db
+  variables:
+    POSTGRES_DB: receipt_test
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    DATABASE_URL: postgresql://postgres:postgres@db:5432/receipt_test
+  cache:
+    key: { files: ["apps/receipt-platform/bun.lock"] }
+    paths: [".bun-cache/"]
+  script:
+    - cd $APP_DIR
+    - BUN_INSTALL_CACHE_DIR="$CI_PROJECT_DIR/.bun-cache" bun install --frozen-lockfile
+    - bun run lint && bun run typecheck && bun run db:migrate && bun test && bun run benchmark:food-gate
+
+docker:receipt-build:
+  extends: .receipt_changes
+  stage: build
+  image: docker:27-cli
+  services: [docker:27-dind]
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker buildx create --use --driver docker-container
+  script:
+    - docker buildx build --push --target runner --build-context parser=parser --cache-from type=registry,ref=$IMAGE_CACHE --cache-to type=registry,ref=$IMAGE_CACHE,mode=max -t $IMAGE_CANDIDATE $APP_DIR
+
+security:receipt-trivy:
+  extends: .receipt_changes
+  stage: scan
+  image: { name: aquasec/trivy:latest, entrypoint: [""] }
+  cache: { key: trivy-db, paths: [".trivycache/"] }
+  script:
+    - trivy --cache-dir .trivycache image --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed $IMAGE_CANDIDATE
+    - trivy --cache-dir .trivycache image --format cyclonedx --output sbom.cdx.json $IMAGE_CANDIDATE
+  artifacts: { paths: ["sbom.cdx.json"] }
+
+docker:receipt-promote:
+  stage: release
+  image: docker:27-cli
+  services: [docker:27-dind]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: ["apps/receipt-platform/**/*"]
+    - if: $CI_COMMIT_TAG =~ /^receipt-v/
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - docker buildx imagetools create -t "$CI_REGISTRY_IMAGE/receipt-platform:latest" -t "$CI_REGISTRY_IMAGE/receipt-platform:$CI_COMMIT_SHORT_SHA" "$IMAGE_CANDIDATE"
