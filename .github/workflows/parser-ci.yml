@@ -24,6 +24,7 @@ jobs:
   verify:
     name: Rust, Python 3.11 (PyO3) & Bridge Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -79,6 +80,7 @@ jobs:
     name: Build Parser Container, Smoke Test & Trivy Scan
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

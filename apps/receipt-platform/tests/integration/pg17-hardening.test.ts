@@ -118,12 +118,14 @@ describe.skipIf(!runDbTests)("PostgreSQL 17 Hardening Integration (Auth, Audit, 
       resource_id: reqId,
     });
 
-    await expect(
-      pool.query("UPDATE audit_logs SET action = 'tampered' WHERE request_id = $1::uuid", [reqId]),
-    ).rejects.toThrow(/append-only/i);
-    await expect(
-      pool.query("DELETE FROM audit_logs WHERE request_id = $1::uuid", [reqId]),
-    ).rejects.toThrow(/append-only/i);
+    // Bun's expect().rejects hangs on live pg queries on Windows, so await the rejection directly.
+    const messageOf = (query: Promise<unknown>) => query.then(() => "resolved", (err: Error) => err.message);
+    expect(
+      await messageOf(pool.query("UPDATE audit_logs SET action = 'tampered' WHERE request_id = $1::uuid", [reqId])),
+    ).toMatch(/append-only/i);
+    expect(
+      await messageOf(pool.query("DELETE FROM audit_logs WHERE request_id = $1::uuid", [reqId])),
+    ).toMatch(/append-only/i);
   });
 
   test("user upsert, instant ban enforcement via requireActor, and unban", async () => {

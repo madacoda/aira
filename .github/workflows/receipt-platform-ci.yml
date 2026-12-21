@@ -50,6 +50,7 @@ jobs:
     name: Lint, Typecheck & Bun Tests (PG17)
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.deploy_tag == '' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: apps/receipt-platform
@@ -106,6 +107,7 @@ jobs:
     if: ${{ success() && (github.event_name != 'workflow_dispatch' || inputs.deploy_tag == '') }}
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: read
       packages: write
@@ -353,6 +355,7 @@ jobs:
     name: Deploy to madacoda (aira.madacoda.dev)
     needs: [docker-build-scan-push]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: read
@@ -502,7 +505,8 @@ jobs:
             rm -rf "$REMOTE_DOCKER_CFG"
             if docker compose -f docker-compose.prod.yml up -d --no-build --remove-orphans; then
               for i in $(seq 1 45); do
-                if curl -fsS http://127.0.0.1:2200/api/health >/dev/null 2>&1; then
+                RUNNING_IMAGE=$(docker inspect -f '{{.Config.Image}}' aira-app 2>/dev/null || true)
+                if [[ "$RUNNING_IMAGE" == *":${TARGET_TAG}" ]] && curl -fsS http://127.0.0.1:2200/api/health >/dev/null 2>&1; then
                   HEALTHY=1
                   break
                 fi
@@ -535,6 +539,9 @@ jobs:
           docker image prune -af --filter "until=168h" || true
           echo "Deployed GHCR_TAG=${TARGET_TAG} cleanly."
           REMOTE_SCRIPT
+
+      - name: Verify public site health
+        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors --max-time 10 https://aira.madacoda.dev/api/health
 
       - name: Cleanup SSH credentials
         if: always()
